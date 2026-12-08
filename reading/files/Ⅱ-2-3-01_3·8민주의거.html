@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3·8 민주 의거 | 대전의 고등학생들이 거리로 나선 사흘</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EFE9DA; --paper-card:#FBF8F0; --ink:#20242B; --ink-soft:#4A4F58;
+    --indigo:#2B3A55; --indigo-soft:#DCE3EC;
+    --crimson:#7A2331; --crimson-soft:#EFDBDD;
+    --brass:#93701F; --brass-soft:#EDE1C2;
+    --line:#D3C9AE; --line-strong:#B8AB88;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{ margin:0; background:var(--paper);
+    background-image: radial-gradient(circle at 10% 5%, rgba(147,112,31,0.05), transparent 40%), radial-gradient(circle at 90% 15%, rgba(43,58,85,0.05), transparent 40%);
+    color:var(--ink); font-family:'Noto Sans KR', sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3,h4{ font-family:'Noto Serif KR', serif; margin:0; color:var(--ink); }
+  .wrap{max-width:960px; margin:0 auto; padding:0 24px 100px;}
+  .hero{ padding:56px 24px 40px; border-bottom:1px solid var(--line-strong); margin-bottom:48px; }
+  .hero-inner{max-width:960px; margin:0 auto;}
+  .kicker{ font-size:14px; color:var(--ink-soft); margin-bottom:14px; }
+  .kicker span{color:var(--brass); font-weight:700;}
+  .hero h1{ font-size:clamp(30px,5vw,46px); font-weight:700; line-height:1.25; max-width:11em; }
+  .hero p.lead{ margin-top:18px; font-size:17px; color:var(--ink-soft); max-width:640px; }
+  .hero-tags{display:flex; gap:10px; margin-top:24px; flex-wrap:wrap;}
+  .tag{ font-size:13px; padding:6px 14px; border:1px solid var(--line-strong); border-radius:100px; color:var(--ink-soft); background:var(--paper-card); }
+  section.block{margin-bottom:64px;}
+  .block-head{ display:flex; align-items:baseline; gap:14px; margin-bottom:6px; padding-bottom:14px; border-bottom:2px solid var(--ink); }
+  .block-num{ font-family:'Noto Serif KR', serif; font-size:15px; color:var(--paper-card); background:var(--ink); padding:3px 10px; border-radius:3px; flex-shrink:0; }
+  .block-head h2{font-size:26px;}
+  .block-sub{font-size:14.5px; color:var(--ink-soft); margin:10px 0 28px;}
+
+  .flow{display:flex; align-items:stretch; flex-wrap:wrap; gap:0; margin-bottom:20px;}
+  .flow-step{ background:var(--paper-card); border:1px solid var(--line-strong); padding:16px 18px; flex:1; min-width:160px; }
+  .flow-step .step-title{font-weight:700; font-size:14.5px; margin-bottom:4px;}
+  .flow-step .step-desc{font-size:13px; color:var(--ink-soft);}
+  .flow-arrow{ display:flex; align-items:center; justify-content:center; width:34px; flex-shrink:0; color:var(--line-strong); font-size:18px; }
+  @media (max-width:760px){ .flow{flex-direction:column;} .flow-arrow{width:auto; transform:rotate(90deg); padding:2px 0;} }
+
+  /* 인과 접속문 — flow/branch 화살표를 대신하거나 보완, 화살표만으로 압축하지 않음 */
+  .causal-link{ display:flex; align-items:center; gap:10px; margin:4px 0 4px; padding:0 4px; }
+  .causal-link::before{ content:"↓"; color:var(--line-strong); font-size:16px; flex-shrink:0; }
+  .causal-link p{ margin:0; font-size:13px; color:var(--ink-soft); font-style:italic; }
+  .causal-link.h::before{ content:"→"; }
+  .causal-row{ display:flex; align-items:center; gap:10px; margin:0 6px; flex-shrink:0; }
+  .causal-row p{ margin:0; font-size:12.5px; color:var(--ink-soft); font-style:italic; max-width:150px; text-align:center; }
+  @media (max-width:760px){ .causal-row{flex-direction:column; margin:6px 0;} }
+
+  /* BRANCH DIAGRAM — 하나의 원인에서 병렬로 갈라지는 구조 */
+  .branch-root{ background:var(--ink); color:var(--paper-card); font-family:'Noto Serif KR', serif; font-weight:600; font-size:15px; padding:14px 18px; text-align:center; }
+  .branch-cause{ text-align:center; font-size:13.5px; color:var(--ink-soft); font-style:italic; padding:10px 20px; max-width:560px; margin:0 auto; }
+  .branch-cols{display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px; margin-top:6px;}
+  .branch-cols.two{grid-template-columns:1fr 1fr;}
+  @media (max-width:760px){.branch-cols, .branch-cols.two{grid-template-columns:1fr;}}
+  .branch-col{padding-top:14px; border-top:3px solid var(--line-strong);}
+  .branch-col.deep{border-top-color:var(--indigo);}
+  .branch-col.crimson{border-top-color:var(--crimson);}
+  .branch-col h4{font-size:14.5px; margin-bottom:6px;}
+  .branch-col.deep h4{color:var(--indigo);}
+  .branch-col.crimson h4{color:var(--crimson);}
+  .branch-col .why{font-size:12.5px; color:var(--ink-soft); font-style:italic; margin-bottom:8px;}
+  .branch-node{ background:var(--paper-card); border:1px solid var(--line-strong); padding:10px 14px; font-size:13px; color:var(--ink-soft); margin-bottom:6px; }
+  .branch-node b{color:var(--ink);}
+
+  .timeline{position:relative; margin:0 0 8px; padding-left:2px;}
+  .timeline::before{ content:""; position:absolute; left:64px; top:6px; bottom:6px; width:2px; background:var(--line-strong); }
+  .tl-item{position:relative; display:flex; gap:20px; padding:14px 0;}
+  .tl-year{ width:64px; flex-shrink:0; text-align:right; padding-right:20px; font-family:'Noto Serif KR', serif; font-weight:700; font-size:14.5px; color:var(--ink-soft); position:relative; }
+  .tl-year::after{ content:""; position:absolute; right:-5px; top:6px; width:10px; height:10px; border-radius:50%; background:var(--brass); border:2px solid var(--paper); }
+  .tl-item.deep .tl-year::after{background:var(--indigo);}
+  .tl-item.crimson .tl-year::after{background:var(--crimson);}
+  .tl-item.mute .tl-year::after{background:var(--ink-soft);}
+  .tl-body{flex:1; padding-top:1px;}
+  .tl-title{font-weight:700; font-size:15.5px;}
+  .tl-item.deep .tl-title{color:var(--indigo);}
+  .tl-item.crimson .tl-title{color:var(--crimson);}
+  .tl-item.turn .tl-title{color:var(--brass);}
+  .tl-item.mute .tl-title{color:var(--ink-soft);}
+  .tl-desc{font-size:14px; color:var(--ink-soft); margin-top:3px;}
+
+  table.data-table{ width:100%; border-collapse:collapse; font-size:14px; margin:20px 0 28px; background:var(--paper-card); }
+  table.data-table caption{ text-align:left; font-family:'Noto Serif KR', serif; font-weight:700; font-size:15px; margin-bottom:10px; color:var(--ink); }
+  table.data-table th, table.data-table td{ border:1px solid var(--line-strong); padding:10px 12px; text-align:left; vertical-align:top; }
+  table.data-table thead th{ background:var(--ink); color:var(--paper-card); font-weight:500; font-size:13px; }
+  table.data-table tbody tr:nth-child(even){background:rgba(0,0,0,0.02);}
+  table.data-table td.hd{font-weight:700; width:150px;}
+  table.data-table td.deep{color:var(--indigo); font-weight:700;}
+  table.data-table td.crimson{color:var(--crimson); font-weight:700;}
+  .table-scroll{overflow-x:auto;}
+
+  .compare-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:16px 0 24px;}
+  @media (max-width:760px){.compare-grid{grid-template-columns:1fr;}}
+  .compare-card{ background:var(--paper-card); border:1px solid var(--line-strong); border-top:3px solid var(--line-strong); padding:16px 20px; font-size:13.5px; color:var(--ink-soft); }
+  .compare-card.deep{border-top-color:var(--indigo);}
+  .compare-card.crimson{border-top-color:var(--crimson);}
+  .compare-card h4{font-size:15px; margin-bottom:10px;}
+  .compare-card.deep h4{color:var(--indigo);}
+  .compare-card.crimson h4{color:var(--crimson);}
+  .branch-col.brass{border-top-color:var(--brass);}
+  .branch-col.brass h4{color:var(--brass);}
+  .compare-card.brass{border-top-color:var(--brass);}
+  .compare-card.brass h4{color:var(--brass);}
+  .tl-year.long{font-size:12.5px;}
+  .compare-card dl{margin:0;}
+  .compare-card dt{font-weight:700; color:var(--ink); font-size:13px; margin-top:8px;}
+  .compare-card dd{margin:2px 0 0;}
+
+  .quote-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:16px 0 12px;}
+  @media (max-width:760px){.quote-grid{grid-template-columns:1fr;}}
+  .quote-block{ background:var(--paper-card); border:1px solid var(--line-strong); border-left:4px solid var(--brass); padding:16px 20px; font-size:13.8px; color:var(--ink-soft); margin-bottom:20px; }
+  .quote-block h4{font-size:14px; color:var(--ink); margin-bottom:8px;}
+  .quote-block .src{margin-top:8px; font-size:12.5px; color:var(--brass); font-weight:700;}
+  .quote-block.deep{border-left-color:var(--indigo);}
+  .quote-block.deep .src{color:var(--indigo);}
+  .quote-block.crimson{border-left-color:var(--crimson);}
+  .quote-block.crimson .src{color:var(--crimson);}
+  .quote-grid .quote-block{margin-bottom:0;}
+
+  .limit-box{ background:transparent; border:1px dashed var(--line-strong); padding:16px 20px; margin:8px 0 28px; color:var(--ink-soft); font-size:13.8px; }
+  .limit-box h4{font-size:14px; color:var(--ink-soft); margin-bottom:8px;}
+  .limit-box p{margin:0;}
+
+  .sidebox{ background:var(--brass-soft); border:1px solid var(--line-strong); padding:18px 22px; margin:8px 0 28px; }
+  .sidebox h4{font-size:14.5px; color:var(--brass); margin-bottom:10px;}
+  .sidebox p{margin:0 0 8px; font-size:13.8px; color:var(--ink-soft);}
+  .sidebox .region-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px;}
+  @media (max-width:760px){.sidebox .region-grid{grid-template-columns:1fr;}}
+  .sidebox .region{background:var(--paper-card); border:1px solid var(--line-strong); padding:10px 14px; font-size:13px; color:var(--ink-soft);}
+  .sidebox .region b{display:block; font-size:13.5px; color:var(--ink); margin-bottom:3px;}
+
+  .note-box{ background:var(--paper-card); border:1px solid var(--line-strong); padding:14px 18px; margin:8px 0 24px; font-size:13.5px; color:var(--ink-soft); }
+  .note-box a{color:var(--brass); font-weight:700; text-decoration:none;}
+
+  .think-box{ background:var(--indigo-soft); border:1px solid var(--line-strong); padding:18px 22px; margin:8px 0 28px; }
+  .think-box h4{font-size:14.5px; color:var(--indigo); margin-bottom:10px;}
+  .think-box ol{margin:0; padding-left:20px; font-size:14px;}
+  .think-box li{margin-bottom:6px;}
+
+  .check-box{ background:var(--indigo); color:var(--paper-card); padding:20px 24px; margin-top:8px; }
+  .check-box h4{font-family:'Noto Serif KR', serif; font-size:15px; margin-bottom:12px; color:var(--paper-card);}
+  .check-item{margin-bottom:10px; font-size:14px;}
+  .check-item summary{cursor:pointer; list-style:none; padding:2px 0;}
+  .check-item summary::-webkit-details-marker{display:none;}
+  .check-item summary::before{content:"▸ "; color:var(--brass-soft);}
+  .check-item[open] summary::before{content:"▾ "; }
+  .check-answer{ margin-top:6px; padding:8px 12px; background:rgba(255,255,255,0.08); border-radius:3px; font-size:13.5px; color:#EDE6D6; }
+  .check-group{font-family:'Noto Serif KR', serif; font-size:13.5px; color:var(--brass-soft); margin:18px 0 8px; padding-top:12px; border-top:1px solid rgba(255,255,255,0.15);}
+  .check-group:first-child{margin-top:0; padding-top:0; border-top:none;}
+
+  .trust{ margin-top:80px; padding:28px 24px; background:var(--ink); color:#D9D3C4; font-size:13px; line-height:1.8; }
+  .trust h4{color:var(--paper-card); font-family:'Noto Serif KR', serif; font-size:15px; margin-bottom:12px;}
+  .trust ol{margin:0; padding-left:20px;}
+  .trust .note{margin-top:14px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.15); color:#B7AF98;}
+
+  .nav-pill{ position:sticky; top:0; z-index:10; background:rgba(239,233,218,0.94); backdrop-filter:blur(4px);
+    border-bottom:1px solid var(--line-strong); padding:10px 24px; display:flex; gap:8px; overflow-x:auto; font-size:13px; }
+  .nav-pill a{ color:var(--ink-soft); text-decoration:none; padding:6px 12px; border-radius:100px; white-space:nowrap; border:1px solid transparent; }
+  .nav-pill a:hover{border-color:var(--line-strong); background:var(--paper-card);}
+  .nav-pill .sib{color:var(--line-strong); pointer-events:none;}
+
+  @media print{ .nav-pill{display:none;} .check-box{background:none; color:var(--ink); border:1px solid var(--line-strong);} }
+</style>
+</head>
+<body>
+
+<nav class="nav-pill">
+  <a href="#overview">전체 구조</a>
+  <a href="#timeline">연표</a>
+  <a href="#day8">3월 8일</a>
+  <a href="#day910">3월 9~10일</a>
+  <a href="#compare">세 지역 비교</a>
+  <a href="#memory">기념과 평가</a>
+  <a href="#sources">출처</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="kicker"><span>더 읽기</span> · Ⅱ-2-3-01 4·19 혁명 곁에서 읽기</div>
+    <h1>연행된 친구를 되찾으려 다시 거리로 나서다</h1>
+    <p class="lead">1960년 3월 8일, 대전의 고등학생들이 야당 연설회로 가는 길을 막는 경찰에 맞서 거리로 나섰다. 이틀 뒤에는 구속된 친구의 석방을 요구하는 시위가 이어졌다. 교과서에 "대전의 3·8 민주 의거"로만 나오는 사흘을 풀어 읽는다.</p>
+    <div class="hero-tags">
+      <span class="tag">교과서·EBS 밖 읽기 자료</span>
+      <span class="tag">전자칠판 수업 게시용</span>
+      <span class="tag">1960. 3. 8. – 3. 10.</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="block" id="overview">
+    <div class="block-head">
+      <span class="block-num">0</span>
+      <h2>탄압이 다음 시위를 낳다</h2>
+    </div>
+    <p class="block-sub">색으로 구분: <strong style="color:var(--crimson)">적색 = 정부·경찰의 대응</strong> · <strong style="color:var(--indigo)">남색 = 학생들의 시위</strong> · <strong style="color:var(--brass)">황동색 = 이후의 평가와 기념</strong>.</p>
+
+    <div class="flow">
+      <div class="flow-step" style="border-color:var(--indigo)">
+        <div class="step-title">3. 8. 대전고 학생 시위</div>
+        <div class="step-desc">장면 부통령 후보 연설회로 가는 길을 막는 경찰에 항의 — 독재 타도·학원의 자유 요구</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="border-color:var(--crimson)">
+        <div class="step-title">3. 9. 연행·구속</div>
+        <div class="step-desc">재시위 계획의 정보 누설 → 학생 연행·구속</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="border-color:var(--indigo)">
+        <div class="step-title">3. 10. 대전상고 학생 시위</div>
+        <div class="step-desc">구속 학생의 석방 요구 — "친구를 빨리 내놓으라"</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="border-color:var(--brass)">
+        <div class="step-title">4·19 혁명의 기폭제</div>
+        <div class="step-desc">대구 2·28, 마산 3·15와 함께 전국 확산의 계기 — 2018 국가기념일 지정</div>
+      </div>
+    </div>
+    <div class="causal-link"><p>경찰이 시위를 막으려고 학생들을 연행하고 구속하자, 그 조치가 오히려 다음 시위의 이유가 되었다.</p></div>
+  </section>
+
+  <section class="block" id="timeline">
+    <div class="block-head">
+      <span class="block-num">1</span>
+      <h2>한눈에 보는 연표</h2>
+    </div>
+    <p class="block-sub">점 색깔: <strong style="color:var(--crimson)">적색 = 정부·경찰의 대응</strong> · <strong style="color:var(--indigo)">남색 = 학생들의 시위</strong> · <strong style="color:var(--brass)">황동색 = 이후의 평가와 기념</strong></p>
+    <div class="timeline wide">
+      <div class="tl-item deep"><div class="tl-year">1960. 2. 28.</div><div class="tl-body"><div class="tl-title">2·28 민주 운동 — 대구 고등학생 시위</div></div></div>
+      <div class="tl-item deep"><div class="tl-year">1960. 3. 8.</div><div class="tl-body"><div class="tl-title">3·8 민주 의거 — 대전고 학생 등 대전 지역 고등학생 시위, 경찰의 진압</div></div></div>
+      <div class="tl-item crimson"><div class="tl-year">1960. 3. 9.</div><div class="tl-body"><div class="tl-title">재시위 계획이 알려져 학생 연행·구속</div></div></div>
+      <div class="tl-item deep"><div class="tl-year">1960. 3. 10.</div><div class="tl-body"><div class="tl-title">대전상업고 학생들의 석방 요구 시위</div></div></div>
+      <div class="tl-item deep"><div class="tl-year">1960. 3. 15.</div><div class="tl-body"><div class="tl-title">3·15 의거 — 마산(창원), 경찰 발포</div></div></div>
+      <div class="tl-item deep"><div class="tl-year">1960. 4. 19.</div><div class="tl-body"><div class="tl-title">4·19 혁명</div></div></div>
+      <div class="tl-item turn"><div class="tl-year">2009</div><div class="tl-body"><div class="tl-title">대전시의회, 「3.8민주의거 기념조례」 제정</div></div></div>
+      <div class="tl-item turn"><div class="tl-year">2018</div><div class="tl-body"><div class="tl-title">국가기념일로 지정 (3월 8일)</div></div></div>
+    </div>
+  </section>
+
+  <section class="block" id="day8">
+    <div class="block-head">
+      <span class="block-num">2</span>
+      <h2>3월 8일 — 연설회로 가는 길이 막히다</h2>
+    </div>
+    <p class="block-sub">3·15 정·부통령 선거를 일주일 앞두고, 대전공설운동장에서 야당 부통령 후보 장면의 선거 연설회가 열릴 예정이었다.</p>
+
+    <div class="flow">
+      <div class="flow-step" style="border-color:var(--crimson)">
+        <div class="step-title">자유당 정부의 선거 운동</div>
+        <div class="step-desc">야당 유세 방해 등 각종 부정 — 자유당 행사에는 학생을 동원</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="border-color:var(--crimson)">
+        <div class="step-title">연설회 참여 저지</div>
+        <div class="step-desc">학생들이 야당 연설회에 가지 못하도록 막음</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="border-color:var(--indigo)">
+        <div class="step-title">대전고 학생 등 시위</div>
+        <div class="step-desc">거리로 나와 독재 타도·학원의 자유 요구</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="border-color:var(--crimson)">
+        <div class="step-title">무장 경찰의 진압</div>
+        <div class="step-desc">바리케이드로 저지, 폭행으로 부상자 발생</div>
+      </div>
+    </div>
+    <div class="causal-link"><p>학생을 자유당 행사에는 동원하면서 야당 연설회에는 가지 못하게 하자, 학생들은 "학생을 정치 도구화하지 말라"고 외치며 거리로 나왔다.</p></div>
+
+    <div class="quote-block deep">
+      <h4>3월 8일의 구호</h4>
+      "학생을 정치 도구화하지 말라" · "학원에 자유를 달라" · "이승만 독재 물러가라"
+      <div class="src">한국민족문화대백과사전 「3·8민주의거」 (재구성)</div>
+    </div>
+    <p style="font-size:13px; color:var(--ink-soft);">시위에 나선 대전고 학생은 1,000여 명으로 보도되었다(언론 보도 기준, 사전류·보훈부 서술에는 인원 수치가 없다).</p>
+  </section>
+
+  <section class="block" id="day910">
+    <div class="block-head">
+      <span class="block-num">3</span>
+      <h2>3월 9~10일 — 구속된 친구를 되찾으려는 시위</h2>
+    </div>
+
+    <div class="flow">
+      <div class="flow-step" style="border-color:var(--indigo)">
+        <div class="step-title">3. 9. 재시위 계획</div>
+        <div class="step-desc">대전고·대전상고 학생들이 다시 모여 시위를 계획</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="border-color:var(--crimson)">
+        <div class="step-title">정보 누설</div>
+        <div class="step-desc">경찰이 학생들을 연행·구속</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step" style="border-color:var(--indigo)">
+        <div class="step-title">3. 10. 대전상고 학생 시위</div>
+        <div class="step-desc">구속 학생 석방 요구 — "학원의 자유를 달라", "친구를 빨리 내놓으라"</div>
+      </div>
+    </div>
+    <div class="causal-link"><p>학생 대표들이 연행·구속되었는데도 대전상업고등학교 학생들은 시위를 벌였고, 이때의 요구에는 구속된 친구의 석방이 더해졌다.</p></div>
+    <p style="font-size:13px; color:var(--ink-soft);">대전상업고 학생은 600여 명으로 보도되었다(언론 보도 기준).</p>
+  </section>
+
+  <section class="block" id="compare">
+    <div class="block-head">
+      <span class="block-num">4</span>
+      <h2>대구·대전·마산, 세 곳의 시위 견주기</h2>
+    </div>
+    <table class="data-table">
+      <caption>4·19 혁명 이전의 세 시위 — 출처의 서술을 날짜순으로 정리한 표</caption>
+      <thead><tr><th>구분</th><th>2·28 민주 운동</th><th>3·8 민주 의거</th><th>3·15 의거</th></tr></thead>
+      <tbody>
+        <tr><td class="hd">날짜</td><td>1960. 2. 28.</td><td>1960. 3. 8.~3. 10.</td><td>1960. 3. 15.</td></tr>
+        <tr><td class="hd">지역</td><td>대구</td><td>대전</td><td>마산(창원)</td></tr>
+        <tr><td class="hd">중심</td><td>경북고 등 8개 고교 학생</td><td>대전고(8일), 대전상업고(10일) 학생</td><td>시민·학생</td></tr>
+        <tr><td class="hd">발단</td><td>장면 후보의 대구 유세를 앞두고 일요일에 학생을 등교시킴</td><td>장면 후보의 대전 연설회 참여를 막음</td><td>선거 당일의 부정 선거</td></tr>
+        <tr><td class="hd">이후</td><td>전국의 중·고등학생 시위로 확산</td><td>학생 연행·구속 → 석방 요구 시위</td><td>경찰 발포 → 김주열 학생 시신 발견(4. 11.) → 시위 확대</td></tr>
+        <tr><td class="hd">기념일</td><td>2·28민주운동 기념일(2. 28.)</td><td>3·8민주의거 기념일(3. 8.)</td><td>3·15의거 기념일(3. 15.)</td></tr>
+      </tbody>
+    </table>
+    <div class="causal-link"><p>세 지역의 시위는 서로 다른 날, 다른 곳에서 일어났지만 모두 부정 선거를 앞두고 학생을 정치에 이용하는 정부에 맞섰다는 점에서 이어진다.</p></div>
+  </section>
+
+  <section class="block" id="memory">
+    <div class="block-head">
+      <span class="block-num">5</span>
+      <h2>기념과 평가</h2>
+    </div>
+    <div class="compare-grid">
+      <div class="compare-card brass">
+        <h4>평가</h4>
+        충청 지역 최초의 민주운동으로 평가(한국민족문화대백과사전)<br>대전·충청권 최초의 학생운동, 2·28·3·15와 함께 4·19 혁명의 기폭제(국가보훈부)
+      </div>
+      <div class="compare-card brass">
+        <h4>기념</h4>
+        2009 대전시의회 기념 조례 제정<br>2018 국가기념일 지정 — 4·19 혁명의 기폭제 역할을 인정받음<br>2019 이후 국가행사로 기념식 거행
+      </div>
+    </div>
+    <div class="note-box">이 사건은 교과서 Ⅱ-2-3-01 「4·19 혁명」에서 "대전의 3·8 민주 의거"로 한 줄 언급된다. 이 자료는 그 한 줄을 풀어 읽는 용도이다.</div>
+  </section>
+
+</div>
+
+<footer class="trust" id="sources">
+  <div class="wrap" style="padding:0;">
+    <h4>이 자료의 출처</h4>
+    <ol>
+      <li>한국학중앙연구원 『한국민족문화대백과사전』 「3·8민주의거」 — 발단, 3월 8~10일의 전개, 구호, 2009 조례, 2018 국가기념일 지정</li>
+      <li>국가보훈부 4·19혁명 누리집 「2·28민주운동·3·8민주의거·3·15의거」 — 세 시위의 개요와 평가</li>
+      <li>행정안전부 「정부 주관 기념일」 표 — 2·28민주운동·3·8민주의거·3·15의거 기념일의 날짜</li>
+      <li>언론 보도(대전고 1,000여 명: 『파이낸셜뉴스』 2019. 3. 7., 대전상업고 600여 명·2019년부터 국가행사: 『뉴스서울』 2025. 3. 7.) — 인원 수치</li>
+    </ol>
+    <div class="note">
+      이 자료는 교과서·EBS 범위 밖의 읽기 자료로, 요약도표 본문·자막 해설·확인하기에는 반영하지 않았다. 「4·19 혁명」 도표는 「대전의 3·8 민주 의거」를 한 줄만 다룬다.
+    </div>
+  </div>
+</footer>
+
+<div data-nodist style="margin:32px auto 0;padding:14px 18px;max-width:820px;border-top:1px solid #B8AB88;font:13px/1.6 'Noto Sans KR',sans-serif;color:#4A4F58;text-align:center;">이 자료는 수업과 개인 학습을 위해 제공합니다. 내려받아 다른 곳에 올리거나 다른 사람에게 전달하지 마세요. 함께 보고 싶다면 이 사이트의 주소(링크)를 알려 주세요.</div>
+</body>
+</html>
