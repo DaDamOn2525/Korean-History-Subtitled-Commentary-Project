@@ -91,6 +91,12 @@
   table.data-table td.hd{font-weight:700; width:150px;}
   table.data-table td.deep{color:var(--indigo); font-weight:700;}
   table.data-table td.crimson{color:var(--crimson); font-weight:700;}
+  table.data-table td.hd .hd-sub{display:block; font-weight:400; font-size:12.5px; color:var(--ink-soft); margin-top:3px;}
+  .ev{margin:3px 0; line-height:1.6;}
+  .ev .yr{display:inline-block; min-width:44px; font-family:'Noto Serif KR', serif; font-weight:700; color:var(--ink-soft);}
+  .c-deep{color:var(--indigo); font-weight:700;}
+  .c-crimson{color:var(--crimson); font-weight:700;}
+  .c-turn{color:var(--brass); font-weight:700;}
   .table-scroll{overflow-x:auto;}
 
   .compare-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px; margin:16px 0 24px;}
@@ -584,24 +590,45 @@
       <h2>1975년생 ○○○의 기억</h2>
     </div>
     <p class="block-sub">탐구하는 한국사 — 1975년에 태어나 20대에 외환 위기를 맞은 ○○○ 씨의 일생을 통해 대한민국의 변화를 살펴보자.</p>
+    <p class="block-sub" style="margin-top:-14px;">색으로 구분: <strong style="color:var(--indigo)">남색 = 경제</strong> · <strong style="color:var(--crimson)">적색 = 노동과 삶</strong> · <strong style="color:var(--brass)">황동색 = 전환점</strong>. 색이 없는 사건은 정치·남북 관계·사회·문화 등 다른 영역의 사건이다.</p>
 
-    <div class="timeline">
-      <div class="tl-item mute"><div class="tl-year">1975</div><div class="tl-body"><div class="tl-title">출생</div><div class="tl-desc">출생아 수 874,030명, 1인당 국민 총소득(명목) 612.5달러</div></div></div>
-      <div class="tl-item mute"><div class="tl-year">1982</div><div class="tl-body"><div class="tl-title">초등학교 입학</div><div class="tl-desc">야간 통행금지 해제, 학생 수가 많아 오전반·오후반 수업</div></div></div>
-      <div class="tl-item crimson"><div class="tl-year">1987</div><div class="tl-body"><div class="tl-title">6월 민주 항쟁 · 노동자 대투쟁</div></div></div>
-      <div class="tl-item mute"><div class="tl-year">1988</div><div class="tl-body"><div class="tl-title">중학교 입학</div><div class="tl-desc">서울 올림픽 대회</div></div></div>
-      <div class="tl-item mute"><div class="tl-year">1994</div><div class="tl-body"><div class="tl-title">대학 입학</div></div></div>
-      <div class="tl-item deep"><div class="tl-year">1996</div><div class="tl-body"><div class="tl-title">경제 협력 개발 기구(OECD) 가입</div></div></div>
-      <div class="tl-item turn"><div class="tl-year">1997</div><div class="tl-body"><div class="tl-title">외환 위기 — 휴학</div></div></div>
-      <div class="tl-item crimson"><div class="tl-year">1998</div><div class="tl-body"><div class="tl-title">정리 해고제 시행</div></div></div>
-      <div class="tl-item crimson"><div class="tl-year">2000</div><div class="tl-body"><div class="tl-title">대학 졸업, 비정규직 취업</div></div></div>
-      <div class="tl-item turn"><div class="tl-year">2001</div><div class="tl-body"><div class="tl-title">외환 위기 극복</div></div></div>
-      <div class="tl-item mute"><div class="tl-year">2006</div><div class="tl-body"><div class="tl-title">결혼</div></div></div>
-      <div class="tl-item deep"><div class="tl-year">2008</div><div class="tl-body"><div class="tl-title">국제 금융 위기</div></div></div>
-      <div class="tl-item mute"><div class="tl-year">2009</div><div class="tl-body"><div class="tl-title">자녀 출생</div><div class="tl-desc">출생아 수 444,849명, 1인당 국민 총소득(명목) 19,122.1달러</div></div></div>
-      <div class="tl-item crimson"><div class="tl-year">2016</div><div class="tl-body"><div class="tl-title">정년 연장 법안 시행</div><div class="tl-desc">정년 58세 → 60세</div></div></div>
+    <table class="data-table">
+      <caption>○○○ 씨의 삶과 같은 시기의 사건</caption>
+      <thead><tr><th>삶의 장면</th><th>그 무렵의 사건</th></tr></thead>
+      <tbody>
+        <tr><td class="hd">출생 (1975)</td><td><div class="ev"><span class="yr">1976</span>3·1 민주 구국 선언 발표</div><div class="ev"><span class="yr">1977</span>제4차 경제 개발 5개년 계획 발표</div><div class="ev"><span class="yr">1979</span>부·마 민주 항쟁 · 10·26 사태 · 12·12 군사 반란</div><div class="ev"><span class="yr">1980</span>5·18 민주화 운동</div></td></tr>
+        <tr><td class="hd">초등학교 입학 (1982)<span class="hd-sub">학생 수가 많아 격주로 오전반·오후반 수업</span></td><td><div class="ev"><span class="yr">1982</span>야간 통행금지 해제 · 프로 야구 출범 · 중·고등학교 두발 자율화</div><div class="ev"><span class="yr">1983</span>중·고등학교 교복 자율화 전면 시행</div><div class="ev"><span class="yr">1987</span>6월 민주 항쟁 · <span class="c-crimson">노동자 대투쟁</span></div></td></tr>
+        <tr><td class="hd">중학교 입학 (1988)</td><td><div class="ev"><span class="yr">1988</span>서울 올림픽 대회</div><div class="ev"><span class="yr">1989</span>해외여행 전면 자유화</div><div class="ev"><span class="yr">1990</span>한·소 수교</div></td></tr>
+        <tr><td class="hd">고등학교 입학 (1991)</td><td><div class="ev"><span class="yr">1991</span>남북한 유엔 동시 가입 · 남북 기본 합의서 채택</div><div class="ev"><span class="yr">1992</span>한·중 수교</div><div class="ev"><span class="yr">1993</span>대학 수학 능력 시험 실시</div></td></tr>
+        <tr><td class="hd">대학 입학 (1994)</td><td><div class="ev"><span class="yr">1994</span>김일성 사망 · 성수대교 붕괴 사건</div><div class="ev"><span class="yr">1995</span>지방 자치제 전면 실시</div><div class="ev"><span class="yr">1996</span><span class="c-deep">경제 협력 개발 기구(OECD) 가입</span></div></td></tr>
+        <tr><td class="hd crimson">휴학</td><td><div class="ev"><span class="yr">1997</span><span class="c-turn">외환 위기</span></div><div class="ev"><span class="yr">1998</span>금강산 관광 시작 · <span class="c-crimson">정리 해고제 시행</span></div></td></tr>
+        <tr><td class="hd crimson">대학 졸업, 비정규직 취업</td><td><div class="ev"><span class="yr">2000</span>제1차 남북 정상 회담</div><div class="ev"><span class="yr">2001</span><span class="c-turn">외환 위기 극복</span></div><div class="ev"><span class="yr">2002</span>한·일 월드컵 대회 개최</div></td></tr>
+        <tr><td class="hd">결혼</td><td><div class="ev"><span class="yr">2006</span>첫 한국인 유엔 사무총장 선출</div><div class="ev"><span class="yr">2008</span><span class="c-deep">국제 금융 위기</span></div></td></tr>
+        <tr><td class="hd">자녀 출생 (2009)</td><td><div class="ev"><span class="yr">2010</span>연평도 포격전</div><div class="ev"><span class="yr">2012</span>초·중·고, 주 5일제 수업 시작</div><div class="ev"><span class="yr">2014</span>세월호 참사</div><div class="ev"><span class="yr">2016</span>개성 공단 전면 폐쇄 · <span class="c-crimson">정년 연장 법안 시행(정년 58세 → 60세)</span></div><div class="ev"><span class="yr">2017</span>박근혜 대통령 탄핵</div><div class="ev"><span class="yr">2020</span>코로나19 확산</div></td></tr>
+      </tbody>
+    </table>
+
+    <div class="compare-grid">
+      <div class="compare-card">
+        <h4>1975년 — ○○○ 씨 출생</h4>
+        <dl>
+          <dt>출생아 수</dt><dd>874,030명</dd>
+          <dt>인구</dt><dd>약 34,706,620명</dd>
+          <dt>1인당 국민 총소득(명목)</dt><dd>612.5달러</dd>
+        </dl>
+      </div>
+      <div class="compare-card">
+        <h4>2009년 — ○○○ 씨의 자녀 출생</h4>
+        <dl>
+          <dt>출생아 수</dt><dd>444,849명</dd>
+          <dt>인구</dt><dd>49,773,145명</dd>
+          <dt>1인당 국민 총소득(명목)</dt><dd>19,122.1달러</dd>
+        </dl>
+      </div>
     </div>
-    <p style="font-size:13px; color:var(--ink-soft);">출생아 수·1인당 국민 총소득: 통계청, 2023. 교과서 연표에서 이 소주제와 관련된 사건을 중심으로 골랐다.</p>
+    <p style="font-size:13px; color:var(--ink-soft);">출생아 수·인구·1인당 국민 총소득: 통계청, 2023.</p>
+
+    <div class="note-box">○○○ 씨의 자녀가 태어난 2009년은 여러분이 태어난 무렵이다. 이 뒤의 연표는 여러분이 살아온 시간과 겹친다.</div>
 
     <div class="think-box">
       <h4>생각 키우기 — 교과서의 열린 질문</h4>
@@ -610,6 +637,17 @@
         <li>자료와 Q1에서 추가한 사건 중 가장 중요하다고 생각하는 사건을 뽑고, 그 까닭을 말해 보자.</li>
         <li>내가 태어나서 지금까지 겪은 사건을 연표로 정리해 보자.</li>
       </ol>
+    </div>
+
+    <div class="note-box">더 알아보고 싶은 사건이 있다면 이어서 볼 수 있다.
+      <ul style="margin:6px 0 0; padding-left:18px;">
+        <li>5·18 민주화 운동 — <a href="../한국사2_2단원(해설자막포함)/Ⅱ-2-3-03_518민주화운동_도표(해설포함).html">「5·18 민주화 운동」</a></li>
+        <li>6월 민주 항쟁 — <a href="../한국사2_2단원(해설자막포함)/Ⅱ-2-3-04_6월민주항쟁_도표(해설포함).html">「6월 민주 항쟁」</a></li>
+        <li>서울 올림픽, 박근혜 대통령 탄핵 — <a href="Ⅱ-3-1-01_평화적정권교체_도표(해설포함).html">「평화적 정권 교체」</a></li>
+        <li>지방 자치제 전면 실시 — <a href="Ⅱ-3-1-02_민주주의의성장_도표(해설포함).html">「민주주의의 성장」</a></li>
+        <li>남북한 유엔 동시 가입, 남북 기본 합의서, 제1차 남북 정상 회담, 개성 공단, 연평도 포격전 — <a href="Ⅱ-3-3-02_한반도평화를위한노력_도표(해설포함).html">「한반도 평화를 위한 노력」</a></li>
+        <li>한·일 월드컵 대회, 출생아 수의 감소(저출산) — <a href="Ⅱ-3-2-02_함께사는사회_도표(해설포함).html">「함께 사는 사회」</a></li>
+      </ul>
     </div>
   </section>
 
@@ -826,14 +864,14 @@
     ],
     // 2-3-2-01-8: 1975년생 ○○○의 기억  (대본 p01-8)
     "2-3-2-01-8": [
-      "이번에는 한 사람의 일생을 따라가며 이 시대를 다시 보겠습니다.",
-      "1975년에 태어난 ○○○ 씨는 초등학생 때 6월 민주 항쟁을 겪었고, 1994년 대학에 들어갔습니다.",
-      "그런데 1997년 <b>외환 위기</b>가 닥치자 휴학을 해야 했습니다.",
-      "2000년 대학을 졸업했지만, 그가 얻은 일자리는 <b>비정규직</b>이었습니다.",
-      "외환 위기 극복 과정에서 도입된 정리 해고제와 늘어난 비정규직이 한 개인의 삶에 그대로 새겨진 것입니다.",
-      "그가 태어난 1975년 1인당 국민 총소득은 612.5달러였지만, 자녀가 태어난 2009년에는 19,122.1달러로 늘었습니다.",
-      "반면 한 해 출생아 수는 약 87만 명에서 약 44만 명으로 줄었습니다.",
-      "여러분이 태어나서 지금까지 겪은 일들도 이렇게 연표로 정리해 보면, 개인의 삶과 역사가 어떻게 맞물리는지 보일 것입니다."
+      "이번에는 한 사람의 삶을 따라가며 이 소단원을 되짚어 보겠습니다.",
+      "1975년에 태어난 ○○○ 씨는 초등학생 때 6월 민주 항쟁과 노동자 대투쟁을 겪었습니다.",
+      "1996년 한국이 <b>OECD</b>에 가입하며 개방을 넓힌 이듬해 <b>외환 위기</b>가 닥쳤고, 그는 휴학을 해야 했습니다.",
+      "위기를 넘기는 과정에서 정리 해고제가 도입되고 비정규직이 늘었는데, 졸업 뒤 그가 얻은 일자리도 <b>비정규직</b>이었습니다.",
+      "2001년 나라는 위기에서 벗어났지만, 그 부담은 한 사람의 삶에서 이렇게 확인됩니다.",
+      "그가 태어난 1975년과 자녀가 태어난 2009년을 견주면, 1인당 국민 총소득은 약 31배가 되었고 출생아 수는 절반 수준이 되었습니다.",
+      "민주화와 외환 위기, 소득의 증가와 출생아의 감소가 한 사람의 연표 안에 겹쳐 있는 것입니다.",
+      "2009년은 여러분이 태어난 무렵입니다. 그 뒤의 연표는 여러분이 이어 쓸 차례입니다."
     ]
   };
 
