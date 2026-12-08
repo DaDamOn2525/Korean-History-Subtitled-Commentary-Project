@@ -672,11 +672,18 @@
       "경제 성장과 원조는 사람들의 옷차림과 밥상, 집을 바꾸어 놓았습니다. 6·25 전쟁 뒤에는 미국의 원조 밀이 대량으로 들어와 밀가루 음식이 늘었고, 집에서는 수세식 화장실과 입식 부엌을 갖춘 아파트가 등장하며 <b>마포아파트</b>를 시작으로 아파트 시대가 열렸습니다.",
       "그런데 이 일상에도 정부의 손길이 깊숙이 닿아 있었습니다. 1960년대에 쌀이 부족해지자 정부는 <b>혼·분식 장려 운동</b>을 펼쳐 쌀로 만든 음식을 파는 날을 제한하고, 학교에서 도시락 검사까지 했습니다. 1970년대에는 청년 문화가 퍼지자 '풍기 문란'을 이유로 <b>장발</b>과 미니스커트를 단속했습니다.",
       "이처럼 경제 성장은 사람들의 생활을 풍요롭게 바꾸었지만, 그 변화 속에서도 무엇을 먹고 어떻게 입을지까지 국가가 간섭하던 시대였습니다. 성장과 통제가 함께 있었다는 점이 이 시기 일상의 특징입니다."
+    ],
+    // 2-2-4-02-8: 더 알아보기 — 포스터와 뉴스로 보는 1960~80년대  (대본 p02-8)
+    "2-2-4-02-8": [
+      "1960~80년대에는 정부가 정책을 알리려고 다양한 <b>포스터</b>를 만들었습니다. 교과서 「포스터 속의 한국사」는 그 가운데 네 종류를 보여 줍니다.",
+      "공중위생이 열악해 이·벼룩·진드기 같은 해충을 없애려는 보건 포스터, 식량 자급자족을 목표로 경작을 장려하는 포스터, 북한이 뿌린 선전물인 삐라를 신고하라는 반공 포스터, 그리고 10월 유신을 홍보하는 포스터입니다. 위생과 식량, 반공, 체제 홍보까지 정책의 폭이 넓었음을 보여 줍니다.",
+      "교과서는 직접 포스터를 찾아 어떤 정책을 홍보하는지 조사해 보고, 1960~80년대 사회 모습 중 하나를 골라 포스터로 표현해 보라고 묻습니다. 포스터 한 장에 담긴 정책과 사회의 모습을 읽어 보는 시간입니다."
     ]
   };
 
   let activeTimer = null;
-  let currentBaseDelay = 110 * 1.1;   // 글자당 읽기 시간(ms)
+  let currentBaseDelay = 110 * 1.1;   // 글자당 읽기 시간(ms) — 배속 1.0 기준값
+  let currentPause = 800;             // 문장 사이 쉼(ms) — 배속에 맞춰 함께 줄어든다
   const TYPE_RATIO = 0.35;            // 읽기 시간 중 타이핑에 쓰는 비율
 
   function initEngine() {
@@ -698,10 +705,11 @@
         <div class="subtitle-ctrl-bar">
           <span class="ctrl-title">📖 자막 해설 재생 중</span>
           <div class="ctrl-btns">
-            <button class="speed-btn" onclick="setSpeed(1.4, this)">x0.8</button>
-            <button class="speed-btn active" onclick="setSpeed(1.1, this)">x1.0</button>
-            <button class="speed-btn" onclick="setSpeed(0.85, this)">x1.2</button>
-            <button class="speed-btn" onclick="setSpeed(0.65, this)">x1.5</button>
+            <button class="speed-btn" onclick="setSpeed(0.8, this)">x0.8</button>
+            <button class="speed-btn active" onclick="setSpeed(1.0, this)">x1.0</button>
+            <button class="speed-btn" onclick="setSpeed(1.2, this)">x1.2</button>
+            <button class="speed-btn" onclick="setSpeed(1.5, this)">x1.5</button>
+            <button class="speed-btn" onclick="setSpeed(2.0, this)">x2.0</button>
             <button class="speed-btn exit-btn" onclick="forceExit()">✕ 종료</button>
           </div>
         </div>
@@ -749,7 +757,7 @@
       accumulateWordHighlight(block, html);
 
       const len = plain(html).length;
-      const duration = len * currentBaseDelay + 800;
+      const duration = len * currentBaseDelay + currentPause;
       completedChars += len;
       progressBar.style.transition = `width ${duration}ms linear`;
       progressBar.style.width = (completedChars / totalChars * 100) + '%';
@@ -775,8 +783,9 @@
     play();
   }
 
-  function setSpeed(val, btn) {
-    currentBaseDelay = 110 * val;
+  function setSpeed(mult, btn) {  // mult = 실제 재생 배율(1.0이 기준)
+    currentBaseDelay = 110 * 1.1 / mult;
+    currentPause = 800 / mult;
     btn.parentElement.querySelectorAll('.speed-btn').forEach(b => { if (!b.classList.contains('exit-btn')) b.classList.remove('active'); });
     btn.classList.add('active');
   }
@@ -824,6 +833,37 @@
   window.addEventListener('load', initEngine);
 </script>
 
+<!-- 맨 위로 -->
+<style>
+#totop-btn{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:9000;
+  display:none;align-items:center;gap:6px;padding:11px 18px;border:2px solid #93701F;border-radius:100px;
+  background:#20242B;color:#FBF8F0;font:700 15px/1 'Noto Sans KR',sans-serif;letter-spacing:.2px;cursor:pointer;
+  box-shadow:0 4px 16px rgba(0,0,0,.35)}
+#totop-btn.on{display:inline-flex}
+#totop-btn:hover,#totop-btn:focus-visible{background:#93701F;outline:none}
+@media print{#totop-btn{display:none !important}}
+</style>
+<button id="totop-btn" type="button" aria-label="맨 위로 올라가기" data-totop>▲ 맨 위로</button>
+<script>
+(function(){
+  var btn=document.getElementById('totop-btn'),last=null,LIM=300;
+  function top(el){return el===window||el===document?(window.pageYOffset||document.documentElement.scrollTop||0):el.scrollTop;}
+  function sync(){btn.classList.toggle('on',!!last&&top(last)>LIM);}
+  document.addEventListener('scroll',function(e){
+    var t=e.target;
+    if(t===document||t===document.documentElement||t===document.body){t=window;}
+    else if(!(t&&t.nodeType===1&&t.clientHeight>=150)){return;}   // 작은 상자의 스크롤은 무시
+    if(top(t)>LIM){last=t;}
+    else if(t===last){last=null;}
+    sync();
+  },true);
+  btn.addEventListener('click',function(){
+    var t=last||window,calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var o={top:0,behavior:calm?'auto':'smooth'};
+    if(t===window){window.scrollTo(o);}else{t.scrollTo(o);}
+  });
+})();
+</script>
 </body>
 
 </html>

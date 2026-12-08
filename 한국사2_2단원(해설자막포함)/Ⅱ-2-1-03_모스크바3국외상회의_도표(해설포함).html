@@ -476,11 +476,19 @@
       "모스크바 회의의 합의문이 나오기도 전에, 한 미국 통신사가 낸 기사를 받아 국내 신문들이 \"소련은 신탁 통치, 미국은 즉시 독립 주장\"이라고 보도했습니다. 회의에서 실제로 오간 두 나라의 주장과는 거의 반대되는 내용이었습니다.",
       "보도가 이어지면서 결정의 전체 내용보다 <b>신탁 통치</b> 실시만 크게 부각되었고, 한국인들은 이 문제를 두고 좌우로 나뉘어 격렬하게 맞섰습니다. <b>우익 세력</b>은 독립 약속이 물거품이 되었다며 반탁을 외쳤고, <b>좌익 세력</b>은 신탁 통치가 배신행위가 아니라며 맞섰습니다.",
       "이 과정에서 우익은 소련과 좌익을 비판하며 지지를 넓혔고, 일부 친일 반민족 세력은 반탁 운동에 적극 가담해 반공 세력으로 변신하기도 했습니다. 같은 소식이 한국인들을 둘로 갈라놓은 것입니다. 이런 대립 속에서 열린 미·소 공동 위원회는 어떻게 되었을까요?"
+    ],
+    // 2-2-1-03-4: 미·소 공동 위원회가 열렸지만, 성과 없이 멈추다  (대본 p03-4)
+    "2-2-1-03-4": [
+      "모스크바 3국 외상 회의의 결정을 이행하려고 1946년 3월 서울 덕수궁에서 <b>제1차 미·소 공동 위원회</b>가 열렸습니다. 민주주의 임시 정부를 어떻게 세울지 논의하는 자리였고, 미국 대표는 개회사에서 억압받은 나라를 독립 자주국으로 회복시킬 능력이 있는지를 이 위원회의 결과가 증명할 것이라고 말했습니다.",
+      "그러나 신탁 통치를 두고 좌우가 격렬하게 맞서는 가운데 열린 이 위원회에서, 임시 정부 수립을 <b>협의할 대상</b>에 누구를 넣을지를 두고 두 나라의 주장이 갈렸습니다. 미국은 의사 표현의 자유를 내세워 참석을 원하는 모든 정당·사회단체를, 곧 신탁 통치 반대 세력까지 포함해야 한다고 했습니다. 소련은 모스크바 결정을 지지하는 정당·사회단체만 참여시켜야 한다고 맞섰습니다.",
+      "두 주장이 끝내 좁혀지지 않으면서 위원회는 아무런 성과 없이 1946년 5월 <b>무기한 휴회</b>되었습니다. 임시 정부를 세우라는 결정을 이행하러 모인 자리가, 누구와 협의할 것인가라는 첫 물음에서 멈춘 것입니다.",
+      "휴회 이후 이승만과 중도 세력, 미군정은 각자 움직이기 시작합니다. 이 이야기는 다음 소주제인 통일 정부 수립을 위한 노력에서 이어집니다."
     ]
   };
 
   let activeTimer = null;
-  let currentBaseDelay = 110 * 1.1;   // 글자당 읽기 시간(ms)
+  let currentBaseDelay = 110 * 1.1;   // 글자당 읽기 시간(ms) — 배속 1.0 기준값
+  let currentPause = 800;             // 문장 사이 쉼(ms) — 배속에 맞춰 함께 줄어든다
   const TYPE_RATIO = 0.35;            // 읽기 시간 중 타이핑에 쓰는 비율
 
   function initEngine() {
@@ -502,10 +510,11 @@
         <div class="subtitle-ctrl-bar">
           <span class="ctrl-title">📖 자막 해설 재생 중</span>
           <div class="ctrl-btns">
-            <button class="speed-btn" onclick="setSpeed(1.4, this)">x0.8</button>
-            <button class="speed-btn active" onclick="setSpeed(1.1, this)">x1.0</button>
-            <button class="speed-btn" onclick="setSpeed(0.85, this)">x1.2</button>
-            <button class="speed-btn" onclick="setSpeed(0.65, this)">x1.5</button>
+            <button class="speed-btn" onclick="setSpeed(0.8, this)">x0.8</button>
+            <button class="speed-btn active" onclick="setSpeed(1.0, this)">x1.0</button>
+            <button class="speed-btn" onclick="setSpeed(1.2, this)">x1.2</button>
+            <button class="speed-btn" onclick="setSpeed(1.5, this)">x1.5</button>
+            <button class="speed-btn" onclick="setSpeed(2.0, this)">x2.0</button>
             <button class="speed-btn exit-btn" onclick="forceExit()">✕ 종료</button>
           </div>
         </div>
@@ -553,7 +562,7 @@
       accumulateWordHighlight(block, html);
 
       const len = plain(html).length;
-      const duration = len * currentBaseDelay + 800;
+      const duration = len * currentBaseDelay + currentPause;
       completedChars += len;
       progressBar.style.transition = `width ${duration}ms linear`;
       progressBar.style.width = (completedChars / totalChars * 100) + '%';
@@ -579,8 +588,9 @@
     play();
   }
 
-  function setSpeed(val, btn) {
-    currentBaseDelay = 110 * val;
+  function setSpeed(mult, btn) {  // mult = 실제 재생 배율(1.0이 기준)
+    currentBaseDelay = 110 * 1.1 / mult;
+    currentPause = 800 / mult;
     btn.parentElement.querySelectorAll('.speed-btn').forEach(b => { if (!b.classList.contains('exit-btn')) b.classList.remove('active'); });
     btn.classList.add('active');
   }
@@ -628,5 +638,36 @@
   window.addEventListener('load', initEngine);
 </script>
 
+<!-- 맨 위로 -->
+<style>
+#totop-btn{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:9000;
+  display:none;align-items:center;gap:6px;padding:11px 18px;border:2px solid #93701F;border-radius:100px;
+  background:#20242B;color:#FBF8F0;font:700 15px/1 'Noto Sans KR',sans-serif;letter-spacing:.2px;cursor:pointer;
+  box-shadow:0 4px 16px rgba(0,0,0,.35)}
+#totop-btn.on{display:inline-flex}
+#totop-btn:hover,#totop-btn:focus-visible{background:#93701F;outline:none}
+@media print{#totop-btn{display:none !important}}
+</style>
+<button id="totop-btn" type="button" aria-label="맨 위로 올라가기" data-totop>▲ 맨 위로</button>
+<script>
+(function(){
+  var btn=document.getElementById('totop-btn'),last=null,LIM=300;
+  function top(el){return el===window||el===document?(window.pageYOffset||document.documentElement.scrollTop||0):el.scrollTop;}
+  function sync(){btn.classList.toggle('on',!!last&&top(last)>LIM);}
+  document.addEventListener('scroll',function(e){
+    var t=e.target;
+    if(t===document||t===document.documentElement||t===document.body){t=window;}
+    else if(!(t&&t.nodeType===1&&t.clientHeight>=150)){return;}   // 작은 상자의 스크롤은 무시
+    if(top(t)>LIM){last=t;}
+    else if(t===last){last=null;}
+    sync();
+  },true);
+  btn.addEventListener('click',function(){
+    var t=last||window,calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var o={top:0,behavior:calm?'auto':'smooth'};
+    if(t===window){window.scrollTo(o);}else{t.scrollTo(o);}
+  });
+})();
+</script>
 </body>
 </html>

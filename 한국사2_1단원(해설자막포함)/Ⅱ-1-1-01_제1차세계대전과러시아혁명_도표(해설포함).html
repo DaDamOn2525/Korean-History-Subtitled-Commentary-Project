@@ -390,11 +390,23 @@
       "제1차 세계 대전이 끝난 뒤, 미국 대통령 윌슨은 <b>14개조 평화 원칙</b>을 통해 각 민족은 자신의 운명을 스스로 결정해야 한다는 <b>민족 자결주의</b>를 선언했습니다.",
       "이 원칙은 일제의 탄압에 신음하던 우리 독립운동가들에게 거대한 희망의 불씨가 되었으며, 임시 정부는 <b>파리 강화 회의에 청원서</b>를 제출하며 독립을 강력히 요구했습니다.",
       "하지만 여기에는 냉혹한 현실이라는 한계가 있었습니다. <b>민족 자결주의</b>는 전쟁에서 패배한 나라의 식민지에만 적용되었고, 승전국인 일본의 식민지 한국은 대상에서 제외되었기 때문입니다."
+    ],
+    "p01-4": [
+      "1917년 러시아에서는 잇따른 패전으로 불만이 높아져 혁명이 일어났고, <b>레닌</b>이 권력을 잡아 소비에트 러시아가 성립했습니다.",
+      "이어 <b>코민테른</b>이 조직되어 각국의 노동 운동과 식민지 지배에 맞선 운동을 지원하겠다고 약속했습니다. 일제의 지배를 받던 한국의 민족 운동도 이 흐름과 이어졌습니다.",
+      "1922년 <b>극동 인민 대표 회의</b>에는 김규식, 여운형, 홍범도, 최진동 등이 참여해 한국의 민족 운동과 임시 정부를 돕기로 결의했습니다. 회의에서는 한국이 농업국이어서 일반 민중이 민족 운동에 공감하고 있으니, 계급 운동자도 독립운동을 후원하고 임시 정부를 도와 독립 달성에 노력해야 한다는 데 의견이 일치했습니다.",
+      "러시아 혁명으로 퍼진 사회주의는 이렇게 한국 민족 운동과 만났습니다. 한편 같은 시기 동아시아에서는 어떤 일이 벌어지고 있었을까요?"
+    ],
+    "p01-5": [
+      "제1차 세계 대전 전후 동아시아도 크게 흔들렸습니다. 1915년 일본은 중국에 <b>21개조 요구</b>를 강요해 산둥반도 등 각종 이권을 차지했습니다. 1919년 중국이 이 요구의 철폐를 주장했지만 받아들여지지 않자 <b>5·4 운동</b>으로 반발했습니다.",
+      "이후 <b>워싱턴 회의</b>에서는 미국 등 열강이 일본의 팽창을 저지하고 군비 축소를 논의했고, 일본은 산둥반도 이권을 반환했습니다. 열강의 견제 속에서 일본은 차지했던 이권의 일부를 되돌려야 했습니다.",
+      "그런데 일본 국내에서는 경제가 나빠지고 사회주의가 퍼지자 1925년 <b>치안 유지법</b>을 만들었고, 이 법은 한국의 사회주의 운동도 탄압했습니다. 세계 질서의 변화가 한국에 어떤 기회와 한계로 나타났는지, 이어지는 정리에서 두 흐름을 비교해 보겠습니다."
     ]
   };
 
   let activeTimer = null;
-  let currentBaseDelay = 110 * 1.1;   // 글자당 읽기 시간(ms)
+  let currentBaseDelay = 110 * 1.1;   // 글자당 읽기 시간(ms) — 배속 1.0 기준값
+  let currentPause = 800;             // 문장 사이 쉼(ms) — 배속에 맞춰 함께 줄어든다
   const TYPE_RATIO = 0.35;            // 읽기 시간 중 타이핑에 쓰는 비율
 
   function initEngine() {
@@ -416,10 +428,11 @@
         <div class="subtitle-ctrl-bar">
           <span class="ctrl-title">📖 자막 해설 재생 중</span>
           <div class="ctrl-btns">
-            <button class="speed-btn" onclick="setSpeed(1.4, this)">x0.8</button>
-            <button class="speed-btn active" onclick="setSpeed(1.1, this)">x1.0</button>
-            <button class="speed-btn" onclick="setSpeed(0.85, this)">x1.2</button>
-            <button class="speed-btn" onclick="setSpeed(0.65, this)">x1.5</button>
+            <button class="speed-btn" onclick="setSpeed(0.8, this)">x0.8</button>
+            <button class="speed-btn active" onclick="setSpeed(1.0, this)">x1.0</button>
+            <button class="speed-btn" onclick="setSpeed(1.2, this)">x1.2</button>
+            <button class="speed-btn" onclick="setSpeed(1.5, this)">x1.5</button>
+            <button class="speed-btn" onclick="setSpeed(2.0, this)">x2.0</button>
             <button class="speed-btn exit-btn" onclick="forceExit()">✕ 종료</button>
           </div>
         </div>
@@ -467,7 +480,7 @@
       accumulateWordHighlight(block, html);
 
       const len = plain(html).length;
-      const duration = len * currentBaseDelay + 800;
+      const duration = len * currentBaseDelay + currentPause;
       completedChars += len;
       progressBar.style.transition = `width ${duration}ms linear`;
       progressBar.style.width = (completedChars / totalChars * 100) + '%';
@@ -493,8 +506,9 @@
     play();
   }
 
-  function setSpeed(val, btn) {
-    currentBaseDelay = 110 * val;
+  function setSpeed(mult, btn) {  // mult = 실제 재생 배율(1.0이 기준)
+    currentBaseDelay = 110 * 1.1 / mult;
+    currentPause = 800 / mult;
     btn.parentElement.querySelectorAll('.speed-btn').forEach(b => { if (!b.classList.contains('exit-btn')) b.classList.remove('active'); });
     btn.classList.add('active');
   }
@@ -540,6 +554,37 @@
   }
 
   window.addEventListener('load', initEngine);
+</script>
+<!-- 맨 위로 -->
+<style>
+#totop-btn{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:9000;
+  display:none;align-items:center;gap:6px;padding:11px 18px;border:2px solid #93701F;border-radius:100px;
+  background:#20242B;color:#FBF8F0;font:700 15px/1 'Noto Sans KR',sans-serif;letter-spacing:.2px;cursor:pointer;
+  box-shadow:0 4px 16px rgba(0,0,0,.35)}
+#totop-btn.on{display:inline-flex}
+#totop-btn:hover,#totop-btn:focus-visible{background:#93701F;outline:none}
+@media print{#totop-btn{display:none !important}}
+</style>
+<button id="totop-btn" type="button" aria-label="맨 위로 올라가기" data-totop>▲ 맨 위로</button>
+<script>
+(function(){
+  var btn=document.getElementById('totop-btn'),last=null,LIM=300;
+  function top(el){return el===window||el===document?(window.pageYOffset||document.documentElement.scrollTop||0):el.scrollTop;}
+  function sync(){btn.classList.toggle('on',!!last&&top(last)>LIM);}
+  document.addEventListener('scroll',function(e){
+    var t=e.target;
+    if(t===document||t===document.documentElement||t===document.body){t=window;}
+    else if(!(t&&t.nodeType===1&&t.clientHeight>=150)){return;}   // 작은 상자의 스크롤은 무시
+    if(top(t)>LIM){last=t;}
+    else if(t===last){last=null;}
+    sync();
+  },true);
+  btn.addEventListener('click',function(){
+    var t=last||window,calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var o={top:0,behavior:calm?'auto':'smooth'};
+    if(t===window){window.scrollTo(o);}else{t.scrollTo(o);}
+  });
+})();
 </script>
 </body>
 </html>

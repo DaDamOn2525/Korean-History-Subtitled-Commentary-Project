@@ -574,7 +574,8 @@
   };
 
   let activeTimer = null;
-  let currentBaseDelay = 110 * 1.1;   // 글자당 읽기 시간(ms)
+  let currentBaseDelay = 110 * 1.1;   // 글자당 읽기 시간(ms) — 배속 1.0 기준값
+  let currentPause = 800;             // 문장 사이 쉼(ms) — 배속에 맞춰 함께 줄어든다
   const TYPE_RATIO = 0.35;            // 읽기 시간 중 타이핑에 쓰는 비율
 
   function initEngine() {
@@ -596,10 +597,11 @@
         <div class="subtitle-ctrl-bar">
           <span class="ctrl-title">📖 자막 해설 재생 중</span>
           <div class="ctrl-btns">
-            <button class="speed-btn" onclick="setSpeed(1.4, this)">x0.8</button>
-            <button class="speed-btn active" onclick="setSpeed(1.1, this)">x1.0</button>
-            <button class="speed-btn" onclick="setSpeed(0.85, this)">x1.2</button>
-            <button class="speed-btn" onclick="setSpeed(0.65, this)">x1.5</button>
+            <button class="speed-btn" onclick="setSpeed(0.8, this)">x0.8</button>
+            <button class="speed-btn active" onclick="setSpeed(1.0, this)">x1.0</button>
+            <button class="speed-btn" onclick="setSpeed(1.2, this)">x1.2</button>
+            <button class="speed-btn" onclick="setSpeed(1.5, this)">x1.5</button>
+            <button class="speed-btn" onclick="setSpeed(2.0, this)">x2.0</button>
             <button class="speed-btn exit-btn" onclick="forceExit()">✕ 종료</button>
           </div>
         </div>
@@ -647,7 +649,7 @@
       accumulateWordHighlight(block, html);
 
       const len = plain(html).length;
-      const duration = len * currentBaseDelay + 800;
+      const duration = len * currentBaseDelay + currentPause;
       completedChars += len;
       progressBar.style.transition = `width ${duration}ms linear`;
       progressBar.style.width = (completedChars / totalChars * 100) + '%';
@@ -673,8 +675,9 @@
     play();
   }
 
-  function setSpeed(val, btn) {
-    currentBaseDelay = 110 * val;
+  function setSpeed(mult, btn) {  // mult = 실제 재생 배율(1.0이 기준)
+    currentBaseDelay = 110 * 1.1 / mult;
+    currentPause = 800 / mult;
     btn.parentElement.querySelectorAll('.speed-btn').forEach(b => { if (!b.classList.contains('exit-btn')) b.classList.remove('active'); });
     btn.classList.add('active');
   }
@@ -722,6 +725,37 @@
   window.addEventListener('load', initEngine);
 </script>
 
+<!-- 맨 위로 -->
+<style>
+#totop-btn{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:9000;
+  display:none;align-items:center;gap:6px;padding:11px 18px;border:2px solid #93701F;border-radius:100px;
+  background:#20242B;color:#FBF8F0;font:700 15px/1 'Noto Sans KR',sans-serif;letter-spacing:.2px;cursor:pointer;
+  box-shadow:0 4px 16px rgba(0,0,0,.35)}
+#totop-btn.on{display:inline-flex}
+#totop-btn:hover,#totop-btn:focus-visible{background:#93701F;outline:none}
+@media print{#totop-btn{display:none !important}}
+</style>
+<button id="totop-btn" type="button" aria-label="맨 위로 올라가기" data-totop>▲ 맨 위로</button>
+<script>
+(function(){
+  var btn=document.getElementById('totop-btn'),last=null,LIM=300;
+  function top(el){return el===window||el===document?(window.pageYOffset||document.documentElement.scrollTop||0):el.scrollTop;}
+  function sync(){btn.classList.toggle('on',!!last&&top(last)>LIM);}
+  document.addEventListener('scroll',function(e){
+    var t=e.target;
+    if(t===document||t===document.documentElement||t===document.body){t=window;}
+    else if(!(t&&t.nodeType===1&&t.clientHeight>=150)){return;}   // 작은 상자의 스크롤은 무시
+    if(top(t)>LIM){last=t;}
+    else if(t===last){last=null;}
+    sync();
+  },true);
+  btn.addEventListener('click',function(){
+    var t=last||window,calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var o={top:0,behavior:calm?'auto':'smooth'};
+    if(t===window){window.scrollTo(o);}else{t.scrollTo(o);}
+  });
+})();
+</script>
 </body>
 
 </html>

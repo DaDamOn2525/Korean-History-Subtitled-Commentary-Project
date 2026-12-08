@@ -495,16 +495,23 @@
       "국제 사회는 이 사건을 명백한 전쟁 범죄이자 <b>군 성노예</b> 문제로 규정하고 일제의 책임을 묻고 있습니다.",
       "1993년 일본 정부는 <b>고노 담화</b>를 통해 위안소 설치와 운영에 군이 관여했음을 일부 인정하기도 했습니다.",
       "하지만 최근 일본 정부는 강제 동원의 증거가 없다며 책임을 회피하고, 교과서에서 관련 내용을 삭제하는 등 파렴치한 <b>역사 부정</b>의 행태를 보이고 있습니다."
+    ],
+    // p15-5: 탐구 — 앞장선 사람들·끌려간 사람들
+    "p15-5": [
+      "교과서 탐구는 같은 시기를 산 사람들을 둘로 나누어 보여 줍니다. <b>앞장선 사람들</b>로는 내선일체와 황국 신민화를 선전하는 글을 쓴 김동인, 근우회 회장을 지냈지만 국민정신 총동원 조선 연맹에 참여한 김활란, 비행기를 헌납한 문명기가 소개됩니다.",
+      "반면 <b>끌려간 사람들</b>의 증언도 있습니다. 17세에 홋카이도 탄광으로 강제 징용된 사람, 가족의 형편에도 강제로 징병된 사람의 증언은 '지원'이라는 말이 실제로는 강제였음을 보여 줍니다.",
+      "일제는 '지원'이라는 표현으로 자발성을 강조했지만, 실제로는 회유와 강압에 의한 강제 동원이었습니다. 용어와 실상 사이의 간극을 읽어 내는 것이 이 탐구의 핵심입니다. 이어지는 정리에서 병참 기지화 정책과 민족 말살 통치를 한눈에 비교해 보겠습니다."
     ]
   };
 
   let activeTimer = null;
-  let currentBaseDelay = 110 * 1.1;   // 글자당 읽기 시간(ms)
+  let currentBaseDelay = 110 * 1.1;   // 글자당 읽기 시간(ms) — 배속 1.0 기준값
+  let currentPause = 800;             // 문장 사이 쉼(ms) — 배속에 맞춰 함께 줄어든다
   const TYPE_RATIO = 0.35;            // 읽기 시간 중 타이핑에 쓰는 비율
 
   function initEngine() {
     // 이 파일은 섹션 번호 대신 섹션 id → 대본 키 대응표로 버튼을 붙인다
-    const mapping = { "byeongcham": "p15-2", "malsal": "p15-3", "wianbu": "p15-4" };
+    const mapping = { "byeongcham": "p15-2", "malsal": "p15-3", "wianbu": "p15-4", "tamgu": "p15-5" };
     Object.keys(mapping).forEach(secId => {
       const block = document.getElementById(secId);
       if (!block) return;
@@ -523,10 +530,11 @@
         <div class="subtitle-ctrl-bar">
           <span class="ctrl-title">📖 자막 해설 재생 중</span>
           <div class="ctrl-btns">
-            <button class="speed-btn" onclick="setSpeed(1.4, this)">x0.8</button>
-            <button class="speed-btn active" onclick="setSpeed(1.1, this)">x1.0</button>
-            <button class="speed-btn" onclick="setSpeed(0.85, this)">x1.2</button>
-            <button class="speed-btn" onclick="setSpeed(0.65, this)">x1.5</button>
+            <button class="speed-btn" onclick="setSpeed(0.8, this)">x0.8</button>
+            <button class="speed-btn active" onclick="setSpeed(1.0, this)">x1.0</button>
+            <button class="speed-btn" onclick="setSpeed(1.2, this)">x1.2</button>
+            <button class="speed-btn" onclick="setSpeed(1.5, this)">x1.5</button>
+            <button class="speed-btn" onclick="setSpeed(2.0, this)">x2.0</button>
             <button class="speed-btn exit-btn" onclick="forceExit()">✕ 종료</button>
           </div>
         </div>
@@ -574,7 +582,7 @@
       accumulateWordHighlight(block, html);
 
       const len = plain(html).length;
-      const duration = len * currentBaseDelay + 800;
+      const duration = len * currentBaseDelay + currentPause;
       completedChars += len;
       progressBar.style.transition = `width ${duration}ms linear`;
       progressBar.style.width = (completedChars / totalChars * 100) + '%';
@@ -600,8 +608,9 @@
     play();
   }
 
-  function setSpeed(val, btn) {
-    currentBaseDelay = 110 * val;
+  function setSpeed(mult, btn) {  // mult = 실제 재생 배율(1.0이 기준)
+    currentBaseDelay = 110 * 1.1 / mult;
+    currentPause = 800 / mult;
     btn.parentElement.querySelectorAll('.speed-btn').forEach(b => { if (!b.classList.contains('exit-btn')) b.classList.remove('active'); });
     btn.classList.add('active');
   }
@@ -647,6 +656,37 @@
   }
 
   window.addEventListener('load', initEngine);
+</script>
+<!-- 맨 위로 -->
+<style>
+#totop-btn{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:9000;
+  display:none;align-items:center;gap:6px;padding:11px 18px;border:2px solid #93701F;border-radius:100px;
+  background:#20242B;color:#FBF8F0;font:700 15px/1 'Noto Sans KR',sans-serif;letter-spacing:.2px;cursor:pointer;
+  box-shadow:0 4px 16px rgba(0,0,0,.35)}
+#totop-btn.on{display:inline-flex}
+#totop-btn:hover,#totop-btn:focus-visible{background:#93701F;outline:none}
+@media print{#totop-btn{display:none !important}}
+</style>
+<button id="totop-btn" type="button" aria-label="맨 위로 올라가기" data-totop>▲ 맨 위로</button>
+<script>
+(function(){
+  var btn=document.getElementById('totop-btn'),last=null,LIM=300;
+  function top(el){return el===window||el===document?(window.pageYOffset||document.documentElement.scrollTop||0):el.scrollTop;}
+  function sync(){btn.classList.toggle('on',!!last&&top(last)>LIM);}
+  document.addEventListener('scroll',function(e){
+    var t=e.target;
+    if(t===document||t===document.documentElement||t===document.body){t=window;}
+    else if(!(t&&t.nodeType===1&&t.clientHeight>=150)){return;}   // 작은 상자의 스크롤은 무시
+    if(top(t)>LIM){last=t;}
+    else if(t===last){last=null;}
+    sync();
+  },true);
+  btn.addEventListener('click',function(){
+    var t=last||window,calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var o={top:0,behavior:calm?'auto':'smooth'};
+    if(t===window){window.scrollTo(o);}else{t.scrollTo(o);}
+  });
+})();
 </script>
 </body>
 </html>

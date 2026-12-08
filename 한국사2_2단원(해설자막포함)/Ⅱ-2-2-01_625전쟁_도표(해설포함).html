@@ -766,11 +766,19 @@
       "전쟁을 피해 많은 사람이 고향을 떠나면서, 오랫동안 이어져 온 <b>촌락 공동체</b>와 대가족 중심의 가족 공동체가 무너졌습니다. 피란민들은 판잣집을 짓고 부족한 물자 속에서 버텼고, 미군을 통해 미국의 대중문화도 빠르게 들어왔습니다.",
       "많은 남성이 전쟁터로 끌려가자 여성이 시장에 나가 생계를 책임졌고, 그 과정에서 가정과 사회에서 <b>여성의 역할</b>이 커지기 시작했습니다. 어린 학생들은 <b>학도 의용군</b>으로 전쟁에 나섰고, 부모를 잃은 수많은 아이들이 전쟁고아가 되었습니다.",
       "북에서 내려온 피란민들은 원조 밀가루로 만든 밀면이나 아바이순대 같은 음식을 남기기도 했습니다. 이렇게 전쟁은 사람들이 사는 방식 자체를 바꾸어 놓았습니다. 전쟁이 끝난 뒤 남과 북의 정치와 경제는 어떻게 달라졌을까요?"
+    ],
+    // 2-2-2-01-10: 더 알아보기 — 전쟁이 남긴 기억  (대본 p01-10)
+    "2-2-2-01-10": [
+      "6·25 전쟁은 문화와 예술에도 흔적을 남겼습니다. 김환기의 그림 「피난열차」는 1·4 후퇴 때 부산으로 피란한 경험을 담아 열차 지붕에 올라탄 피란민을 어둡고 차분한 색조로 그렸습니다. 하근찬의 소설 『수난이대』는 일제 강점기와 6·25 전쟁이 아버지와 아들에게 남긴 비극을 다루었는데, 작가는 전쟁 중 아버지를 잃고 국민 방위군 사건을 직접 겪은 사람입니다.",
+      "영화 『피아골』은 지리산 빨치산을 소재로 한 반공 영화였지만, 빨치산 대장의 인간적인 모습을 그렸다는 이유로 반공 의식이 부족하다는 비판을 받아 상영 중지 조치를 당했습니다. 전쟁 뒤 사회 분위기가 예술 작품에도 영향을 준 사례입니다.",
+      "전쟁은 가족을 갈라놓아 이산가족 문제를 남겼습니다. 1964년 신금단 부녀가 도쿄에서 만났고, 1971년 한필성·한필화 남매가 통화했으며, 1983년에는 KBS 특별 생방송 『이산가족을 찾습니다』가 방영되었습니다. 이 방송 기록물은 2015년 유네스코 세계 기록 유산이 되었습니다. 1985년 서울과 평양의 고향 방문단 교환으로 처음 남북 이산가족이 상봉했고, 2000년에 제1차 남북 이산가족 상봉이 이루어졌습니다.",
+      "다만 1985년 이후 남북 사이의 긴장으로 한동안 상봉이 이루어지지 않았습니다. 2023년 이산가족정보통합시스템 기준으로 생존자 41,900명 가운데 80세 이상이 67.5%이고 90세 이상도 31.7%입니다. 생존자의 고령화는 이 문제를 시급히 풀어야 하는 까닭을 스스로 생각해 보게 합니다."
     ]
   };
 
   let activeTimer = null;
-  let currentBaseDelay = 110 * 1.1;   // 글자당 읽기 시간(ms)
+  let currentBaseDelay = 110 * 1.1;   // 글자당 읽기 시간(ms) — 배속 1.0 기준값
+  let currentPause = 800;             // 문장 사이 쉼(ms) — 배속에 맞춰 함께 줄어든다
   const TYPE_RATIO = 0.35;            // 읽기 시간 중 타이핑에 쓰는 비율
 
   function initEngine() {
@@ -792,10 +800,11 @@
         <div class="subtitle-ctrl-bar">
           <span class="ctrl-title">📖 자막 해설 재생 중</span>
           <div class="ctrl-btns">
-            <button class="speed-btn" onclick="setSpeed(1.4, this)">x0.8</button>
-            <button class="speed-btn active" onclick="setSpeed(1.1, this)">x1.0</button>
-            <button class="speed-btn" onclick="setSpeed(0.85, this)">x1.2</button>
-            <button class="speed-btn" onclick="setSpeed(0.65, this)">x1.5</button>
+            <button class="speed-btn" onclick="setSpeed(0.8, this)">x0.8</button>
+            <button class="speed-btn active" onclick="setSpeed(1.0, this)">x1.0</button>
+            <button class="speed-btn" onclick="setSpeed(1.2, this)">x1.2</button>
+            <button class="speed-btn" onclick="setSpeed(1.5, this)">x1.5</button>
+            <button class="speed-btn" onclick="setSpeed(2.0, this)">x2.0</button>
             <button class="speed-btn exit-btn" onclick="forceExit()">✕ 종료</button>
           </div>
         </div>
@@ -843,7 +852,7 @@
       accumulateWordHighlight(block, html);
 
       const len = plain(html).length;
-      const duration = len * currentBaseDelay + 800;
+      const duration = len * currentBaseDelay + currentPause;
       completedChars += len;
       progressBar.style.transition = `width ${duration}ms linear`;
       progressBar.style.width = (completedChars / totalChars * 100) + '%';
@@ -869,8 +878,9 @@
     play();
   }
 
-  function setSpeed(val, btn) {
-    currentBaseDelay = 110 * val;
+  function setSpeed(mult, btn) {  // mult = 실제 재생 배율(1.0이 기준)
+    currentBaseDelay = 110 * 1.1 / mult;
+    currentPause = 800 / mult;
     btn.parentElement.querySelectorAll('.speed-btn').forEach(b => { if (!b.classList.contains('exit-btn')) b.classList.remove('active'); });
     btn.classList.add('active');
   }
@@ -918,6 +928,37 @@
   window.addEventListener('load', initEngine);
 </script>
 
+<!-- 맨 위로 -->
+<style>
+#totop-btn{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:9000;
+  display:none;align-items:center;gap:6px;padding:11px 18px;border:2px solid #93701F;border-radius:100px;
+  background:#20242B;color:#FBF8F0;font:700 15px/1 'Noto Sans KR',sans-serif;letter-spacing:.2px;cursor:pointer;
+  box-shadow:0 4px 16px rgba(0,0,0,.35)}
+#totop-btn.on{display:inline-flex}
+#totop-btn:hover,#totop-btn:focus-visible{background:#93701F;outline:none}
+@media print{#totop-btn{display:none !important}}
+</style>
+<button id="totop-btn" type="button" aria-label="맨 위로 올라가기" data-totop>▲ 맨 위로</button>
+<script>
+(function(){
+  var btn=document.getElementById('totop-btn'),last=null,LIM=300;
+  function top(el){return el===window||el===document?(window.pageYOffset||document.documentElement.scrollTop||0):el.scrollTop;}
+  function sync(){btn.classList.toggle('on',!!last&&top(last)>LIM);}
+  document.addEventListener('scroll',function(e){
+    var t=e.target;
+    if(t===document||t===document.documentElement||t===document.body){t=window;}
+    else if(!(t&&t.nodeType===1&&t.clientHeight>=150)){return;}   // 작은 상자의 스크롤은 무시
+    if(top(t)>LIM){last=t;}
+    else if(t===last){last=null;}
+    sync();
+  },true);
+  btn.addEventListener('click',function(){
+    var t=last||window,calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var o={top:0,behavior:calm?'auto':'smooth'};
+    if(t===window){window.scrollTo(o);}else{t.scrollTo(o);}
+  });
+})();
+</script>
 </body>
 
 </html>

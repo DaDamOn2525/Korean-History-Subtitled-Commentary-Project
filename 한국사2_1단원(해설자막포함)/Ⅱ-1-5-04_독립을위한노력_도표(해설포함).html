@@ -477,16 +477,24 @@
       "1945년 초 <b>얄타 회담</b>에서 소련의 대일전 참전이 결정되었고, 이어 7월에는 <b>포츠담 선언</b>을 통해 카이로 선언의 내용을 이행할 것임을 전 세계에 다시 한번 확인했습니다.",
       "미국이 원자 폭탄을 투하하고 소련이 참전하며 압박을 가하자, 일제는 1945년 8월 15일 마침내 <b>무조건 항복</b>을 선언했습니다.",
       "역사적으로 보면, 1945년 8월 15일의 <b>광복</b>은 국제 사회의 약속과 우리 민족의 끈질긴 투쟁이 합쳐져 일궈낸 위대한 승리였습니다."
+    ],
+    // p17-5: 심화 — 광복을 위해 힘쓴 사람들
+    "p17-5": [
+      "독립을 위한 노력은 무기를 든 사람들만의 몫이 아니었습니다. 교과서 심화는 저마다 자기 자리에서 광복을 위해 힘쓴 여섯 사람을 소개합니다.",
+      "<b>유일한</b>은 미국에서 식품 사업으로 성공한 뒤 귀국해 제약 사업을 했고, 냅코 작전에 직접 참여해 훈련을 받았습니다. <b>최은희</b>는 3·1 운동으로 옥고를 치르고 기자로 활약하며 근우회에서 활동했습니다. <b>정세권</b>은 주택 건설 사업을 하면서 조선어 학회 회관을 기증했고, 학회 사건으로 옥고를 치렀습니다.",
+      "<b>권기옥</b>은 3·1 운동에 참여한 뒤 망명해 중국군 비행사로 활동했고, 임시 정부 산하 공군 설계 위원회 발족에도 함께했습니다. <b>한형석</b>은 항일 가곡극과 군가를 작곡하고 오페라 『아리랑』으로 항일 의식을 북돋웠습니다. 의사 <b>이태준</b>은 몽골에서 독립운동가에게 자금을 대고 의열단의 무장 투쟁을 지원했습니다.",
+      "교과서는 관심 분야와 관련된 독립운동가를 찾아 어떤 노력을 했는지 조사해 보라고 묻습니다. 사업가, 기자, 비행사, 작곡가, 의사까지 직업은 달랐지만, 광복을 향한 길은 여러 갈래였습니다."
     ]
   };
 
   let activeTimer = null;
-  let currentBaseDelay = 110 * 1.1;   // 글자당 읽기 시간(ms)
+  let currentBaseDelay = 110 * 1.1;   // 글자당 읽기 시간(ms) — 배속 1.0 기준값
+  let currentPause = 800;             // 문장 사이 쉼(ms) — 배속에 맞춰 함께 줄어든다
   const TYPE_RATIO = 0.35;            // 읽기 시간 중 타이핑에 쓰는 비율
 
   function initEngine() {
     // 이 파일은 섹션 번호 대신 섹션 id → 대본 키 대응표로 버튼을 붙인다
-    const mapping = { "imsi": "p17-2", "sellyeok": "p17-3", "gukje": "p17-4" };
+    const mapping = { "imsi": "p17-2", "sellyeok": "p17-3", "gukje": "p17-4", "inmul": "p17-5" };
     Object.keys(mapping).forEach(secId => {
       const block = document.getElementById(secId);
       if (!block) return;
@@ -505,10 +513,11 @@
         <div class="subtitle-ctrl-bar">
           <span class="ctrl-title">📖 자막 해설 재생 중</span>
           <div class="ctrl-btns">
-            <button class="speed-btn" onclick="setSpeed(1.4, this)">x0.8</button>
-            <button class="speed-btn active" onclick="setSpeed(1.1, this)">x1.0</button>
-            <button class="speed-btn" onclick="setSpeed(0.85, this)">x1.2</button>
-            <button class="speed-btn" onclick="setSpeed(0.65, this)">x1.5</button>
+            <button class="speed-btn" onclick="setSpeed(0.8, this)">x0.8</button>
+            <button class="speed-btn active" onclick="setSpeed(1.0, this)">x1.0</button>
+            <button class="speed-btn" onclick="setSpeed(1.2, this)">x1.2</button>
+            <button class="speed-btn" onclick="setSpeed(1.5, this)">x1.5</button>
+            <button class="speed-btn" onclick="setSpeed(2.0, this)">x2.0</button>
             <button class="speed-btn exit-btn" onclick="forceExit()">✕ 종료</button>
           </div>
         </div>
@@ -556,7 +565,7 @@
       accumulateWordHighlight(block, html);
 
       const len = plain(html).length;
-      const duration = len * currentBaseDelay + 800;
+      const duration = len * currentBaseDelay + currentPause;
       completedChars += len;
       progressBar.style.transition = `width ${duration}ms linear`;
       progressBar.style.width = (completedChars / totalChars * 100) + '%';
@@ -582,8 +591,9 @@
     play();
   }
 
-  function setSpeed(val, btn) {
-    currentBaseDelay = 110 * val;
+  function setSpeed(mult, btn) {  // mult = 실제 재생 배율(1.0이 기준)
+    currentBaseDelay = 110 * 1.1 / mult;
+    currentPause = 800 / mult;
     btn.parentElement.querySelectorAll('.speed-btn').forEach(b => { if (!b.classList.contains('exit-btn')) b.classList.remove('active'); });
     btn.classList.add('active');
   }
@@ -629,6 +639,37 @@
   }
 
   window.addEventListener('load', initEngine);
+</script>
+<!-- 맨 위로 -->
+<style>
+#totop-btn{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:9000;
+  display:none;align-items:center;gap:6px;padding:11px 18px;border:2px solid #93701F;border-radius:100px;
+  background:#20242B;color:#FBF8F0;font:700 15px/1 'Noto Sans KR',sans-serif;letter-spacing:.2px;cursor:pointer;
+  box-shadow:0 4px 16px rgba(0,0,0,.35)}
+#totop-btn.on{display:inline-flex}
+#totop-btn:hover,#totop-btn:focus-visible{background:#93701F;outline:none}
+@media print{#totop-btn{display:none !important}}
+</style>
+<button id="totop-btn" type="button" aria-label="맨 위로 올라가기" data-totop>▲ 맨 위로</button>
+<script>
+(function(){
+  var btn=document.getElementById('totop-btn'),last=null,LIM=300;
+  function top(el){return el===window||el===document?(window.pageYOffset||document.documentElement.scrollTop||0):el.scrollTop;}
+  function sync(){btn.classList.toggle('on',!!last&&top(last)>LIM);}
+  document.addEventListener('scroll',function(e){
+    var t=e.target;
+    if(t===document||t===document.documentElement||t===document.body){t=window;}
+    else if(!(t&&t.nodeType===1&&t.clientHeight>=150)){return;}   // 작은 상자의 스크롤은 무시
+    if(top(t)>LIM){last=t;}
+    else if(t===last){last=null;}
+    sync();
+  },true);
+  btn.addEventListener('click',function(){
+    var t=last||window,calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var o={top:0,behavior:calm?'auto':'smooth'};
+    if(t===window){window.scrollTo(o);}else{t.scrollTo(o);}
+  });
+})();
 </script>
 </body>
 </html>

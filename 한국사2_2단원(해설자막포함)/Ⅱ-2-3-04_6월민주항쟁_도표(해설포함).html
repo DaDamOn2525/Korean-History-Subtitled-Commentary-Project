@@ -700,11 +700,20 @@
       "5월 18일, 천주교 정의 구현 사제단이 박종철 고문치사 사건이 은폐·조작되었다고 폭로했습니다. 분노한 시민들은 <b>민주 헌법 쟁취 국민운동 본부</b>를 만들어 호헌 철폐와 독재 타도를 외쳤습니다. 6월 9일에는 대학생 이한열이 경찰의 최루탄에 맞아 쓰러지면서 시민과 학생이 더욱 뭉쳤습니다.",
       "6월 10일, 여당이 노태우를 대통령 후보로 지명하며 간접 선거를 밀어붙이려던 바로 그날, 전국에서 국민대회가 열렸습니다. 직장인이 시위에 나서고 중·고등학생이 생활필수품을 전하는 등 항쟁은 범국민적으로 번졌습니다.",
       "결국 정부는 국민의 요구에 굴복했고, 노태우는 직선제 개헌과 언론 자율성 보장 등을 약속하는 <b>6·29 선언</b>을 발표했습니다. <b>6월 민주 항쟁</b>은 다양한 계층이 함께 군부 독재를 끝내고 평화적 정권 교체의 길을 연 사건이었습니다. 이렇게 되찾은 직선제로 어떤 정부들이 들어섰을까요?"
+    ],
+    // 2-2-3-04-9: 더 알아보기 — 헌법과 미디어로 다시 보는 현대사  (대본 p04-9)
+    "2-2-3-04-9": [
+      "1948년 7월 17일 제헌 헌법이 공포된 뒤 헌법은 모두 9차례 고쳐졌습니다. 교과서 「탐구하는 한국사」의 정리를 따라 그 변천을 살펴봅니다.",
+      "제헌 헌법에서는 대통령과 부통령을 국회가 간접 선거로 뽑았고, 1952년 <b>발췌 개헌</b>은 이를 직선제로 바꾸었습니다. 1954년 <b>사사오입 개헌</b>은 당시 대통령에 한해 중임 제한을 없앴습니다. 1960년 제3차 개헌은 내각 책임제와 양원제를 도입했고, 제4차 개헌은 3·15 부정 선거 관련자 등을 처벌하는 규정을 만들었습니다. 1962년 제5차 개헌은 대통령 중심제와 단원제로 돌아가면서 헌법에 처음으로 4·19 혁명을 명시했습니다.",
+      "1969년 3선 개헌은 대통령의 3선 연임을 허용했고, 1972년 <b>유신 헌법</b>은 통일 주체 국민회의에서 간접 선거를 하고 임기를 6년으로 하며 중임 횟수 제한을 없앴습니다. 1980년 개헌은 임기 7년 단임제와 간선제를 정했고, 마지막으로 1987년 개헌이 대통령 직선제와 5년 단임제를 정했습니다. 직선제 개헌을 요구한 6월 민주 항쟁의 결과가 이 표의 끝에 놓인 것입니다.",
+      "헌법 전문도 달라졌습니다. 제헌 헌법 전문은 기미 삼일 운동으로 대한민국을 건립한 독립 정신을 계승한다고 했고, 현재 헌법 전문은 대한민국 임시 정부의 법통과 4·19 민주 이념을 계승한다고 밝힙니다.",
+      "교과서는 현대사를 다룬 미디어도 소개합니다. 영화 『1987』은 한 대학생의 사망을 숨기려는 국가와 이에 맞선 시민들의 이야기이고, 한강의 소설 『소년이 온다』는 5·18 민주화 운동을 경험한 15살 소년의 이야기로 희생된 이들의 고통을 그렸습니다. 영화 『태극기 휘날리며』는 가상의 주인공을 통한 이야기여서 실제 역사와 차이가 있다는 점도 함께 짚습니다. 내가 헌법 전문을 바꾼다면 어떤 사건을 담고 싶은지가 이 코너의 질문입니다."
     ]
   };
 
   let activeTimer = null;
-  let currentBaseDelay = 110 * 1.1;   // 글자당 읽기 시간(ms)
+  let currentBaseDelay = 110 * 1.1;   // 글자당 읽기 시간(ms) — 배속 1.0 기준값
+  let currentPause = 800;             // 문장 사이 쉼(ms) — 배속에 맞춰 함께 줄어든다
   const TYPE_RATIO = 0.35;            // 읽기 시간 중 타이핑에 쓰는 비율
 
   function initEngine() {
@@ -726,10 +735,11 @@
         <div class="subtitle-ctrl-bar">
           <span class="ctrl-title">📖 자막 해설 재생 중</span>
           <div class="ctrl-btns">
-            <button class="speed-btn" onclick="setSpeed(1.4, this)">x0.8</button>
-            <button class="speed-btn active" onclick="setSpeed(1.1, this)">x1.0</button>
-            <button class="speed-btn" onclick="setSpeed(0.85, this)">x1.2</button>
-            <button class="speed-btn" onclick="setSpeed(0.65, this)">x1.5</button>
+            <button class="speed-btn" onclick="setSpeed(0.8, this)">x0.8</button>
+            <button class="speed-btn active" onclick="setSpeed(1.0, this)">x1.0</button>
+            <button class="speed-btn" onclick="setSpeed(1.2, this)">x1.2</button>
+            <button class="speed-btn" onclick="setSpeed(1.5, this)">x1.5</button>
+            <button class="speed-btn" onclick="setSpeed(2.0, this)">x2.0</button>
             <button class="speed-btn exit-btn" onclick="forceExit()">✕ 종료</button>
           </div>
         </div>
@@ -777,7 +787,7 @@
       accumulateWordHighlight(block, html);
 
       const len = plain(html).length;
-      const duration = len * currentBaseDelay + 800;
+      const duration = len * currentBaseDelay + currentPause;
       completedChars += len;
       progressBar.style.transition = `width ${duration}ms linear`;
       progressBar.style.width = (completedChars / totalChars * 100) + '%';
@@ -803,8 +813,9 @@
     play();
   }
 
-  function setSpeed(val, btn) {
-    currentBaseDelay = 110 * val;
+  function setSpeed(mult, btn) {  // mult = 실제 재생 배율(1.0이 기준)
+    currentBaseDelay = 110 * 1.1 / mult;
+    currentPause = 800 / mult;
     btn.parentElement.querySelectorAll('.speed-btn').forEach(b => { if (!b.classList.contains('exit-btn')) b.classList.remove('active'); });
     btn.classList.add('active');
   }
@@ -852,6 +863,37 @@
   window.addEventListener('load', initEngine);
 </script>
 
+<!-- 맨 위로 -->
+<style>
+#totop-btn{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:9000;
+  display:none;align-items:center;gap:6px;padding:11px 18px;border:2px solid #93701F;border-radius:100px;
+  background:#20242B;color:#FBF8F0;font:700 15px/1 'Noto Sans KR',sans-serif;letter-spacing:.2px;cursor:pointer;
+  box-shadow:0 4px 16px rgba(0,0,0,.35)}
+#totop-btn.on{display:inline-flex}
+#totop-btn:hover,#totop-btn:focus-visible{background:#93701F;outline:none}
+@media print{#totop-btn{display:none !important}}
+</style>
+<button id="totop-btn" type="button" aria-label="맨 위로 올라가기" data-totop>▲ 맨 위로</button>
+<script>
+(function(){
+  var btn=document.getElementById('totop-btn'),last=null,LIM=300;
+  function top(el){return el===window||el===document?(window.pageYOffset||document.documentElement.scrollTop||0):el.scrollTop;}
+  function sync(){btn.classList.toggle('on',!!last&&top(last)>LIM);}
+  document.addEventListener('scroll',function(e){
+    var t=e.target;
+    if(t===document||t===document.documentElement||t===document.body){t=window;}
+    else if(!(t&&t.nodeType===1&&t.clientHeight>=150)){return;}   // 작은 상자의 스크롤은 무시
+    if(top(t)>LIM){last=t;}
+    else if(t===last){last=null;}
+    sync();
+  },true);
+  btn.addEventListener('click',function(){
+    var t=last||window,calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var o={top:0,behavior:calm?'auto':'smooth'};
+    if(t===window){window.scrollTo(o);}else{t.scrollTo(o);}
+  });
+})();
+</script>
 </body>
 
 </html>
